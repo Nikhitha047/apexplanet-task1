@@ -1,0 +1,268 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechStore - Online Gadget Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f4f6fb;
+}
+
+/* Header */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background:#1e293b;
+color:white;
+}
+
+.logo{
+font-size:24px;
+font-weight:600;
+}
+
+nav a{
+margin-left:20px;
+text-decoration:none;
+color:white;
+}
+
+nav a:hover{
+color:#38bdf8;
+}
+
+/* Hero Section */
+
+.hero{
+text-align:center;
+padding:80px 20px;
+background:linear-gradient(to right,#38bdf8,#6366f1);
+color:white;
+}
+
+.hero h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+/* Product Section */
+
+.products{
+padding:40px;
+text-align:center;
+}
+
+.products h2{
+margin-bottom:30px;
+}
+
+.product-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.product{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.product:hover{
+transform:translateY(-5px);
+}
+
+.product img{
+width:100%;
+border-radius:8px;
+}
+
+.product h3{
+margin-top:10px;
+}
+
+.product p{
+color:#555;
+margin:5px 0;
+}
+
+button{
+background:#6366f1;
+border:none;
+padding:10px 15px;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#4f46e5;
+}
+
+/* Cart Section */
+
+.cart{
+margin:40px;
+padding:20px;
+background:white;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.cart ul{
+margin-top:10px;
+}
+
+/* Footer */
+
+footer{
+text-align:center;
+padding:20px;
+background:#1e293b;
+color:white;
+margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">TechStore</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Products</a>
+<a href="#">Cart</a>
+<a href="#">Contact</a>
+</nav>
+</header>
+
+
+<section class="hero">
+<h1>Welcome to TechStore</h1>
+<p>Best Gadgets at Affordable Prices</p>
+</section>
+
+
+<section class="products">
+
+<h2>Featured Products</h2>
+
+<div class="product-container">
+
+<div class="product">
+<img src="https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6572/6572447_sd.jpg" loading="lazy">
+<h3>Wireless Headphones</h3>
+<p>$59</p>
+<button onclick="addToCart('Wireless Headphones')">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://m.media-amazon.com/images/I/71mRLPn333L._SL1500_.jpg" loading="lazy">
+<h3>Smart Watch</h3>
+<p>$120</p>
+<button onclick="addToCart('Smart Watch')">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://m.media-amazon.com/images/I/81KehT0f84L.jpg" loading="lazy">
+<h3>Bluetooth Speaker</h3>
+<p>$80</p>
+<button onclick="addToCart('Bluetooth Speaker')">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://m.media-amazon.com/images/I/61vF4LdktpL._AC_.jpg" loading="lazy">
+<h3>Gaming Mouse</h3>
+<p>$35</p>
+<button onclick="addToCart('Gaming Mouse')">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://m.media-amazon.com/images/I/81wpBuPxYkL._AC_.jpg" loading="lazy">
+<h3>Laptop Backpack</h3>
+<p>$40</p>
+<button onclick="addToCart('Laptop Backpack')">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://static.vecteezy.com/system/resources/previews/050/631/621/non_2x/power-bank-isolated-on-white-background-free-photo.jpg" loading="lazy">
+<h3>Power Bank</h3>
+<p>$30</p>
+<button onclick="addToCart('Power Bank')">Add to Cart</button>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="cart">
+
+<h2>Your Cart</h2>
+
+<ul id="cartList"></ul>
+
+</section>
+
+
+<footer>
+<p>© 2026 TechStore | Final Web Development Project</p>
+</footer>
+
+
+<script>
+
+let cart=[];
+
+function addToCart(product){
+
+cart.push(product);
+
+updateCart();
+
+}
+
+function updateCart(){
+
+let list=document.getElementById("cartList");
+
+list.innerHTML="";
+
+cart.forEach(item =>{
+
+let li=document.createElement("li");
+
+li.textContent=item;
+
+list.appendChild(li);
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
+```
